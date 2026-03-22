@@ -1,0 +1,17 @@
+services:
+  bot:
+    build:
+      context: .
+    container_name: med_course_tracker_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+    command: npm start
+    volumes:
+      - ./:/app
+      - med_course_tracker_bot_node_modules:/app/node_modules
+
+volumes:
+  med_course_tracker_bot_node_modules:
